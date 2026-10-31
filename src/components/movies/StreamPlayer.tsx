@@ -128,14 +128,14 @@ export default function StreamPlayer({ id, type, title, seasonsData }: StreamPla
           <div className="w-full max-w-5xl bg-[#090912] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 shadow-[0_30px_90px_rgba(0,0,0,0.95)] flex flex-col max-h-[95vh]">
 
             {/* Top Bar */}
-            <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5 border-b border-white/8 bg-[#0c0c16]">
+            <div className="flex items-center justify-between gap-2 sm:gap-3 px-3 py-2.5 sm:px-6 sm:py-3.5 border-b border-white/8 bg-[#0c0c16]">
               {/* Title & Live indicator */}
-              <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex items-center gap-2 min-w-0">
                 <span className="w-2 h-2 rounded-full bg-[#e50914] animate-pulse shrink-0" />
-                <span className="font-bold text-white text-sm sm:text-base truncate max-w-[200px] sm:max-w-md">
+                <span className="font-bold text-white text-xs sm:text-base truncate max-w-[110px] xs:max-w-[160px] sm:max-w-md">
                   {title || "Now Playing"}
                 </span>
-                <span className="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded-md bg-white/[0.08] text-zinc-300 border border-white/10 shrink-0">
+                <span className="text-[9px] sm:text-[10px] uppercase tracking-wider font-extrabold px-1.5 sm:px-2 py-0.5 rounded-md bg-white/[0.08] text-zinc-300 border border-white/10 shrink-0">
                   {type === "tv" ? "TV Series" : "Movie"}
                 </span>
               </div>

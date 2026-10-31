@@ -243,12 +243,12 @@ export default function ProfileClient({ user, stats }: ProfileClientProps) {
             </div>
 
             <div className="flex flex-wrap justify-center md:justify-start items-center gap-x-5 gap-y-2 text-sm text-zinc-400 font-medium">
-              <span className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-zinc-500" /> {user.email}
+              <span className="flex items-center gap-2 break-all sm:break-normal">
+                <Mail className="w-4 h-4 text-zinc-500 shrink-0" /> {user.email}
               </span>
               <span className="hidden sm:inline text-zinc-600">•</span>
               <span className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-zinc-500" /> Member since {memberDate}
+                <Calendar className="w-4 h-4 text-zinc-500 shrink-0" /> Member since {memberDate}
               </span>
             </div>
             

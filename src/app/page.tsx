@@ -55,7 +55,7 @@ function MovieRow({ title, icon, movies, viewAllHref, accent = "default" }: RowP
       </div>
 
       {/* Horizontal Carousel Rail */}
-      <div className="flex gap-3.5 sm:gap-4 md:gap-5 overflow-x-auto pb-4 pt-1 scrollbar-hide px-4 sm:px-6 lg:px-8 snap-x snap-mandatory">
+      <div className="flex gap-3 sm:gap-4 md:gap-5 overflow-x-auto pb-4 pt-1 scrollbar-hide px-4 sm:px-6 lg:px-8 snap-x snap-mandatory scroll-smooth overscroll-x-contain touch-pan-x">
         {movies.map((item: any) => (
           <MovieCard key={item.id} item={item} />
         ))}

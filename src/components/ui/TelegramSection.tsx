@@ -97,20 +97,20 @@ export default function TelegramSection() {
               href={telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#229ED9] to-[#0088cc] hover:from-[#2ba6e3] hover:to-[#0493dc] text-white font-bold text-lg transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-blue-500/30 active:scale-95 group w-fit"
+              className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#229ED9] to-[#0088cc] hover:from-[#2ba6e3] hover:to-[#0493dc] text-white font-bold text-base sm:text-lg transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-blue-500/30 active:scale-95 group w-full sm:w-fit text-center"
             >
-              <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-              Join CineStream Channel
+              <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform shrink-0" />
+              <span>Join CineStream Channel</span>
             </a>
           </motion.div>
 
           {/* Interactive Telegram Feed Mockup */}
           <motion.div
-            initial={{ opacity: 0, x: 55 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, type: "spring", bounce: 0.15 }}
-            className="lg:col-span-6 relative"
+            className="lg:col-span-6 relative w-full"
           >
             {/* Phone/Window frame */}
             <div className="relative glass rounded-3xl border border-white/10 overflow-hidden shadow-2xl shadow-black/80 max-w-[480px] mx-auto">

@@ -22,29 +22,47 @@ const getCachedTopUserId = unstable_cache(
 export default async function ProfilePage() {
   const session = await getServerSession(authOptions);
 
-  if (!session?.user?.id) {
+  if (!session?.user?.id && !session?.user?.email) {
     redirect("/login");
   }
 
-  const [user, watchlistCount, reviewCount, topUserId] = await Promise.all([
-    prisma.user.findUnique({
-      where: { id: session.user.id },
-    }),
+  // Find user by ID or Email (handles Google OAuth provider sub vs database ID)
+  let user = await prisma.user.findFirst({
+    where: {
+      OR: [
+        ...(session?.user?.id ? [{ id: session.user.id }] : []),
+        ...(session?.user?.email ? [{ email: session.user.email }] : []),
+      ],
+    },
+  });
+
+  // If user authenticated but DB record is missing, auto-create to prevent login bounce
+  if (!user && session?.user?.email) {
+    user = await prisma.user.create({
+      data: {
+        email: session.user.email,
+        name: session.user.name || "",
+        image: session.user.image || "",
+        password: "",
+      },
+    });
+  }
+
+  if (!user) {
+    redirect("/login");
+  }
+
+  const [watchlistCount, reviewCount, topUserId] = await Promise.all([
     prisma.watchlist.count({
-      where: { userId: session.user.id },
+      where: { userId: user.id },
     }),
     prisma.review.count({
-      where: { userId: session.user.id },
+      where: { userId: user.id },
     }),
     getCachedTopUserId(),
   ]);
 
-  if (!user) {
-    // If the database user doesn't exist anymore, redirect to login
-    redirect("/login");
-  }
-
-  const isKing = topUserId === session.user.id;
+  const isKing = topUserId === user.id;
 
   return (
     <main className="min-h-screen pt-24 pb-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">

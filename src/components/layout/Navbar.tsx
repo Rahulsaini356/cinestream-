@@ -264,7 +264,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 30, stiffness: 250 }}
-              className="absolute inset-0 flex flex-col pt-6 px-6"
+              className="absolute inset-0 flex flex-col pt-6 px-6 overflow-y-auto overscroll-contain pb-8"
             >
               <div className="flex items-center justify-between mb-10">
                 <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">

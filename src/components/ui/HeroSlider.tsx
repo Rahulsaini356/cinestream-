@@ -9,17 +9,16 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export default function HeroSlider({ movies }: { movies: any[] }) {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const DURATION = 8000;
 
   const goNext = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % movies.length);
-    setProgress(0);
   }, [movies.length]);
 
   const goPrev = useCallback(() => {
     setCurrentIndex((prev) => (prev - 1 + movies.length) % movies.length);
-    setProgress(0);
   }, [movies.length]);
 
   useEffect(() => {
@@ -28,16 +27,25 @@ export default function HeroSlider({ movies }: { movies: any[] }) {
     return () => clearInterval(interval);
   }, [movies, goNext]);
 
-  useEffect(() => {
-    const start = Date.now();
-    const frame = () => {
-      const elapsed = Date.now() - start;
-      setProgress(Math.min((elapsed / DURATION) * 100, 100));
-      if (elapsed < DURATION) requestAnimationFrame(frame);
-    };
-    const raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
-  }, [currentIndex]);
+  // Touch swipe support for mobile
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    if (distance > 50) {
+      goNext();
+    } else if (distance < -50) {
+      goPrev();
+    }
+  };
 
   // Keyboard nav
   useEffect(() => {
@@ -56,7 +64,12 @@ export default function HeroSlider({ movies }: { movies: any[] }) {
   const href = `/${mediaType}/${currentMovie.id}`;
 
   return (
-    <div className="relative h-[80vh] sm:h-[88vh] md:h-[92vh] min-h-[520px] max-h-[900px] w-full overflow-hidden bg-black">
+    <div 
+      className="relative h-[76vh] sm:h-[86vh] md:h-[92vh] min-h-[480px] sm:min-h-[520px] max-h-[900px] w-full overflow-hidden bg-black select-none"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+    >
       {/* Background layers */}
       <AnimatePresence mode="wait">
         <motion.div
@@ -225,7 +238,7 @@ export default function HeroSlider({ movies }: { movies: any[] }) {
         {movies.map((_, i) => (
           <button
             key={i}
-            onClick={() => { setCurrentIndex(i); setProgress(0); }}
+            onClick={() => setCurrentIndex(i)}
             aria-label={`Go to slide ${i + 1}`}
             className={`rounded-full transition-all duration-300 cursor-pointer ${
               i === currentIndex

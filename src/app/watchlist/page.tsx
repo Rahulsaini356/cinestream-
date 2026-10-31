@@ -15,7 +15,21 @@ type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 export default async function WatchlistPage({ searchParams }: { searchParams: SearchParams }) {
   const session = await getServerSession(authOptions);
 
-  if (!session?.user?.id) {
+  if (!session?.user?.id && !session?.user?.email) {
+    redirect("/login");
+  }
+
+  const user = await prisma.user.findFirst({
+    where: {
+      OR: [
+        ...(session?.user?.id ? [{ id: session.user.id }] : []),
+        ...(session?.user?.email ? [{ email: session.user.email }] : []),
+      ],
+    },
+    select: { id: true },
+  });
+
+  if (!user) {
     redirect("/login");
   }
 
@@ -23,7 +37,7 @@ export default async function WatchlistPage({ searchParams }: { searchParams: Se
   const type = typeof sp.type === "string" ? sp.type : undefined;
   const sort = typeof sp.sort === "string" ? sp.sort : "desc";
 
-  const whereClause: any = { userId: session.user.id };
+  const whereClause: any = { userId: user.id };
   if (type) {
     whereClause.type = type;
   }

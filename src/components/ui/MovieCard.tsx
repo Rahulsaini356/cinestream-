@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Star, Play, Plus } from "lucide-react";
 import { getImageUrl } from "@/lib/tmdb-client";
-import { motion } from "framer-motion";
 import { useState } from "react";
 
 interface MovieCardProps {
@@ -23,10 +22,8 @@ export default function MovieCard({ item, className = "" }: MovieCardProps) {
   const posterUrl = getImageUrl(item.poster_path, "w500");
 
   return (
-    <motion.div
-      className={`group relative flex-shrink-0 w-[150px] sm:w-[170px] md:w-[185px] snap-start ${className}`}
-      whileHover={{ y: -6 }}
-      transition={{ duration: 0.25, ease: "easeOut" }}
+    <div
+      className={`group relative flex-shrink-0 w-[138px] xs:w-[150px] sm:w-[170px] md:w-[185px] snap-start transition-transform duration-300 md:hover:-translate-y-1.5 ${className}`}
     >
       <Link href={href} prefetch={false} className="block group focus:outline-none">
         {/* Poster Wrapper with refined border and glow */}
@@ -98,6 +95,6 @@ export default function MovieCard({ item, className = "" }: MovieCardProps) {
           </div>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }

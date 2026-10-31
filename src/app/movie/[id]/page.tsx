@@ -138,7 +138,7 @@ export default async function MovieDetail({ params }: { params: Promise<{ id: st
           {/* Foreground Title & Meta inside Hero Banner */}
           <div className="relative z-10 max-w-2xl">
             {/* Spaced Title (ShuttleTV Style) */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-[0.15em] uppercase font-serif drop-shadow-2xl mb-2.5">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-[0.05em] sm:tracking-[0.15em] uppercase font-serif drop-shadow-2xl mb-2.5 break-words">
               {movie.title}
             </h1>
 
