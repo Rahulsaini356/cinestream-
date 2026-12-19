@@ -11,7 +11,10 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300; // Cache public user profiles for 5 minutes (ISR)
+export async function generateStaticParams() {
+  return [];
+}
 
 export default async function PublicProfilePage({ params }: PageProps) {
   const resolvedParams = await params;

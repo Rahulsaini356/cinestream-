@@ -31,7 +31,11 @@ export async function GET(request: Request) {
       orderBy: { createdAt: "desc" }
     });
 
-    return NextResponse.json(reviews);
+    return NextResponse.json(reviews, {
+      headers: {
+        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+      },
+    });
   } catch (error) {
     console.error("Fetch Reviews Error:", error);
     return NextResponse.json({ error: "Failed to fetch reviews" }, { status: 500 });

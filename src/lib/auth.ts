@@ -15,7 +15,7 @@ const getCachedUserByEmail = unstable_cache(
     });
   },
   ["jwt-user-image"],
-  { revalidate: 60, tags: ["user-image"] }
+  { revalidate: 3600, tags: ["user-image"] }
 );
 
 export const authOptions: NextAuthOptions = {

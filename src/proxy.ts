@@ -57,8 +57,7 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    // Run on all routes except next assets, favicon, and avatar api
-    "/((?!_next/static|_next/image|favicon.ico|api/user/avatar).*)",
-  ],
+  // Only run on protected user routes so public/ISR/CDN pages never pay middleware compute.
+  // Block unwanted bots (like meta-externalagent) at Cloudflare WAF / DNS level instead.
+  matcher: ["/profile/:path*", "/watchlist/:path*"],
 };

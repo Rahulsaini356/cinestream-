@@ -24,12 +24,15 @@ export default function StreamPlayer({ id, type, title, seasonsData }: StreamPla
   useEffect(() => {
     if (!isOpen) return;
 
-    // Ping watch time tracker every minute
-    fetch("/api/user/ping-watch", { method: "POST" }).catch((err) => console.error("Ping error:", err));
-
+    // Ping watch time tracker every 5 minutes only while the tab is visible
+    const PING_INTERVAL_MS = 5 * 60 * 1000;
     const interval = setInterval(() => {
-      fetch("/api/user/ping-watch", { method: "POST" }).catch((err) => console.error("Ping error:", err));
-    }, 60000);
+      if (document.visibilityState === "visible") {
+        fetch("/api/user/ping-watch", { method: "POST" }).catch((err) =>
+          console.error("Ping error:", err)
+        );
+      }
+    }, PING_INTERVAL_MS);
 
     return () => clearInterval(interval);
   }, [isOpen]);

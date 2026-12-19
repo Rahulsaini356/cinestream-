@@ -1,29 +1,38 @@
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/lib/auth";
 import { Crown, Trophy, Medal, Clock, ArrowLeft, Sparkles, Star, PlusCircle, Play, Info } from "lucide-react";
 import Link from "next/link";
 import UserAvatar from "@/components/ui/UserAvatar";
+import CurrentUserBadge from "@/components/ui/CurrentUserBadge";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300; // Cache leaderboard for 5 minutes (ISR)
 
 export default async function LeaderboardPage() {
-  const session = await getServerSession(authOptions);
-  
-  // Fetch users ordered by points desc
-  const leaderboard = await prisma.user.findMany({
-    orderBy: {
-      points: "desc",
-    },
-    select: {
-      id: true,
-      name: true,
-      image: true,
-      points: true,
-      watchTime: true,
-    },
-    take: 50,
-  });
+  // Fetch users ordered by points desc (fail soft so builds never break if DB is unreachable)
+  let leaderboard: {
+    id: string;
+    name: string | null;
+    image: string | null;
+    points: number;
+    watchTime: number;
+  }[] = [];
+
+  try {
+    leaderboard = await prisma.user.findMany({
+      orderBy: {
+        points: "desc",
+      },
+      select: {
+        id: true,
+        name: true,
+        image: true,
+        points: true,
+        watchTime: true,
+      },
+      take: 50,
+    });
+  } catch (error) {
+    console.error("Failed to load leaderboard:", error);
+  }
 
   const formatWatchTime = (mins: number) => {
     if (mins < 60) return `${mins}m`;
@@ -167,15 +176,12 @@ export default async function LeaderboardPage() {
           ) : (
             <div className="divide-y divide-white/5">
               {leaderboard.map((u, i) => {
-                const isCurrentUser = session?.user?.id === u.id;
                 return (
                   <Link 
                     href={`/user/${u.id}`}
                     key={u.id} 
                     prefetch={false}
-                    className={`flex items-center justify-between p-4 transition-colors ${
-                      isCurrentUser ? "bg-white/[0.03]" : "hover:bg-white/[0.02]"
-                    }`}
+                    className="flex items-center justify-between p-4 transition-colors hover:bg-white/[0.02]"
                   >
                     <div className="flex items-center gap-4 min-w-0">
                       {/* Rank Indicator */}
@@ -194,9 +200,7 @@ export default async function LeaderboardPage() {
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-white truncate flex items-center gap-1.5">
                           {u.name || "Cinephile"}
-                          {isCurrentUser && (
-                            <span className="text-[10px] bg-red-500/20 border border-red-500/30 text-red-400 font-bold px-1.5 py-0.5 rounded-md">You</span>
-                          )}
+                          <CurrentUserBadge userId={u.id} />
                           {i === 0 && (
                             <Crown className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
                           )}

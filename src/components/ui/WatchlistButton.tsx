@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { BookmarkCheck, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 
 export default function WatchlistButton({ 
   movieId, 
@@ -19,9 +20,31 @@ export default function WatchlistButton({
   initialState?: boolean;
   variant?: "circle" | "pill";
 }) {
+  const { status } = useSession();
   const [inWatchlist, setInWatchlist] = useState(initialState);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    if (status !== "authenticated") {
+      setInWatchlist(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    fetch(`/api/watchlist?movieId=${encodeURIComponent(movieId)}&type=${encodeURIComponent(type)}`, {
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.inWatchlist === "boolean") {
+          setInWatchlist(data.inWatchlist);
+        }
+      })
+      .catch(() => {});
+
+    return () => controller.abort();
+  }, [status, movieId, type]);
 
   const toggleWatchlist = async () => {
     setIsLoading(true);
@@ -38,8 +61,12 @@ export default function WatchlistButton({
       }
 
       if (res.ok) {
-        setInWatchlist(!inWatchlist);
-        router.refresh();
+        const data = await res.json().catch(() => null);
+        if (data && typeof data.added === "boolean") {
+          setInWatchlist(data.added);
+        } else {
+          setInWatchlist((prev) => !prev);
+        }
       }
     } catch (e) {
       console.error(e);

@@ -24,7 +24,7 @@ export async function GET() {
       { success: true, leaderboard: users },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=59",
+          "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
         },
       }
     );

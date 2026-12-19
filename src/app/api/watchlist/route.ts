@@ -4,6 +4,52 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/lib/auth";
 import { checkRateLimit } from "@/lib/rate-limit";
 
+export async function GET(req: Request) {
+  const session = await getServerSession(authOptions);
+
+  if (!session?.user?.id) {
+    return NextResponse.json(
+      { inWatchlist: false },
+      { status: 200, headers: { "Cache-Control": "private, no-store" } }
+    );
+  }
+
+  const { searchParams } = new URL(req.url);
+  const movieId = searchParams.get("movieId");
+  const type = searchParams.get("type");
+
+  if (!movieId || !type) {
+    return NextResponse.json(
+      { inWatchlist: false },
+      { status: 400, headers: { "Cache-Control": "private, no-store" } }
+    );
+  }
+
+  try {
+    const existing = await prisma.watchlist.findUnique({
+      where: {
+        userId_movieId_type: {
+          userId: session.user.id,
+          movieId: String(movieId),
+          type,
+        },
+      },
+      select: { id: true },
+    });
+
+    return NextResponse.json(
+      { inWatchlist: Boolean(existing) },
+      { headers: { "Cache-Control": "private, no-store" } }
+    );
+  } catch (error) {
+    console.error("Watchlist Check Error:", error);
+    return NextResponse.json(
+      { inWatchlist: false },
+      { status: 500, headers: { "Cache-Control": "private, no-store" } }
+    );
+  }
+}
+
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
 

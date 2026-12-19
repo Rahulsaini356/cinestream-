@@ -1,17 +1,19 @@
 import Image from "next/image";
 import { fetchTMDB, getImageUrl, getProviders } from "@/lib/tmdb";
-import { getServerSession } from "next-auth/next";
-import { authOptions } from "@/lib/auth";
-import prisma from "@/lib/prisma";
 import WatchlistButton from "@/components/ui/WatchlistButton";
 import MovieCard from "@/components/ui/MovieCard";
 import Link from "next/link";
-import { Star, Calendar, ExternalLink, PlayCircle } from "lucide-react";
+import { Star, ExternalLink, PlayCircle } from "lucide-react";
 import WatchProviders from "@/components/movies/WatchProviders";
 import ReviewSection from "@/components/reviews/ReviewSection";
 import StreamPlayer from "@/components/movies/StreamPlayer";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+
+export const revalidate = 86400; // Cache TV detail pages for 24 hours (ISR)
+export async function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   try {
@@ -59,22 +61,6 @@ export default async function TVDetail({ params }: { params: Promise<{ id: strin
 
   if (!tv || tv.success === false || !tv.name) {
     notFound();
-  }
-
-  const session = await getServerSession(authOptions);
-  let inWatchlist = false;
-
-  if (session?.user?.id) {
-    const existing = await prisma.watchlist.findUnique({
-      where: {
-        userId_movieId_type: {
-          userId: session.user.id,
-          movieId: id,
-          type: "tv",
-        },
-      },
-    });
-    inWatchlist = !!existing;
   }
 
   // Get Trailer
@@ -209,7 +195,6 @@ export default async function TVDetail({ params }: { params: Promise<{ id: strin
                 title={tv.name}
                 poster={tv.poster_path}
                 type="tv"
-                initialState={inWatchlist}
                 variant="circle"
               />
 

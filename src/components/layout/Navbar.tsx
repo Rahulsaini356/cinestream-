@@ -49,20 +49,44 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (session?.user?.id) {
-      fetch("/api/leaderboard")
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.success && data.leaderboard?.length > 0) {
-            setIsKing(data.leaderboard[0].id === session.user.id);
-          }
-        })
-        .catch((err) => console.error("Error fetching leaderboard in navbar:", err));
-    } else {
-      Promise.resolve().then(() => {
-        setIsKing(false);
-      });
+    const userId = session?.user?.id;
+    if (!userId) {
+      Promise.resolve().then(() => setIsKing(false));
+      return;
     }
+
+    // Cache king status for 10 minutes in sessionStorage to avoid extra API calls
+    const cacheKey = `cinestream_is_king_${userId}`;
+    try {
+      const cachedRaw = sessionStorage.getItem(cacheKey);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw) as { isKing: boolean; expiresAt: number };
+        if (Date.now() < cached.expiresAt) {
+          Promise.resolve().then(() => setIsKing(cached.isKing));
+          return;
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    fetch("/api/leaderboard")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.leaderboard?.length > 0) {
+          const king = data.leaderboard[0].id === userId;
+          setIsKing(king);
+          try {
+            sessionStorage.setItem(
+              cacheKey,
+              JSON.stringify({ isKing: king, expiresAt: Date.now() + 10 * 60 * 1000 })
+            );
+          } catch {
+            // Ignore storage errors
+          }
+        }
+      })
+      .catch((err) => console.error("Error fetching leaderboard in navbar:", err));
   }, [session?.user?.id]);
 
   useEffect(() => {

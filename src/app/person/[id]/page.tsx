@@ -5,6 +5,9 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 export const revalidate = 604800; // Cache person pages for 7 days (ISR edge caching)
+export async function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   try {

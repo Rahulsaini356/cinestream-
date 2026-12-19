@@ -41,7 +41,7 @@ export async function GET(req: NextRequest) {
         return new Response(buffer, {
           headers: {
             "Content-Type": contentType,
-            "Cache-Control": "public, max-age=86400, must-revalidate",
+            "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
           },
         });
       }

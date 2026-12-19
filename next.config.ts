@@ -44,6 +44,23 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      ...[
+        "/movies",
+        "/tv",
+        "/anime",
+      ].map((source) => ({
+        source,
+        headers: [
+          {
+            key: "CDN-Cache-Control",
+            value: "public, max-age=3600, stale-while-revalidate=86400",
+          },
+          {
+            key: "Netlify-CDN-Cache-Control",
+            value: "public, max-age=3600, stale-while-revalidate=86400",
+          },
+        ],
+      })),
     ];
   },
 };

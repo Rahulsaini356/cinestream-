@@ -34,10 +34,13 @@ export default function ReviewSection({ tmdbId, type }: ReviewSectionProps) {
   const [content, setContent] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const fetchReviews = useCallback(async () => {
+  const fetchReviews = useCallback(async (bypassCache = false) => {
     try {
       setLoading(true);
-      const res = await fetch(`/api/reviews?tmdbId=${tmdbId}&type=${type}`);
+      const url = `/api/reviews?tmdbId=${encodeURIComponent(tmdbId)}&type=${encodeURIComponent(type)}${
+        bypassCache ? `&t=${Date.now()}` : ""
+      }`;
+      const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
         setReviews(data);
@@ -75,7 +78,7 @@ export default function ReviewSection({ tmdbId, type }: ReviewSectionProps) {
       });
 
       if (res.ok) {
-        await fetchReviews(); // Refresh list to show new review
+        await fetchReviews(true); // Refresh list bypassing CDN cache to show new review
         alert("Review saved successfully!");
       } else {
         alert("Failed to save review.");
