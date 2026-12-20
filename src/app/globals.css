@@ -1,21 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-
-
-
 @theme inline {
-  --color-background: #060608;
-  --color-surface: #0d0d14;
+  --color-background: #050507;
+  --color-surface: #0b0b12;
   --color-surface-2: #12121e;
   --color-foreground: #ffffff;
   --color-muted: #71717a;
   --color-accent: #e50914;
   --color-accent-2: #ff6b35;
   --color-indigo: #6366f1;
-  --font-sans: 'Inter', var(--font-geist-sans), sans-serif;
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
 * {
@@ -29,7 +25,10 @@ html {
 }
 
 body {
-  background-color: #060608;
+  background-color: #050507;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(229, 9, 20, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 10%, rgba(99, 102, 241, 0.05), transparent);
   color: var(--color-foreground);
   font-family: var(--font-sans);
   overflow-x: hidden;
@@ -37,6 +36,14 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+.spatial-glass {
+  background: linear-gradient(180deg, rgba(14, 14, 22, 0.88) 0%, rgba(8, 8, 13, 0.94) 100%);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09), 0 16px 48px rgba(0, 0, 0, 0.8);
 }
 
 /* ==========================================
@@ -263,4 +270,175 @@ body {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/* ==========================================
+   WINTER & CHRISTMAS FESTIVE ANIMATIONS (GPU-only)
+   ========================================== */
+@keyframes snowfall-left {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--snow-op, 0.85);
+  }
+  50% {
+    transform: translate3d(-22px, 50vh, 0) rotate(120deg);
+  }
+  90% {
+    opacity: var(--snow-op, 0.75);
+  }
+  100% {
+    transform: translate3d(18px, 108vh, 0) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+@keyframes snowfall-right {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--snow-op, 0.85);
+  }
+  50% {
+    transform: translate3d(26px, 52vh, 0) rotate(-110deg);
+  }
+  88% {
+    opacity: var(--snow-op, 0.72);
+  }
+  100% {
+    transform: translate3d(-16px, 108vh, 0) rotate(-220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes santa-drive {
+  0% {
+    transform: translate3d(-260px, 0, 0);
+  }
+  56% {
+    transform: translate3d(calc(100vw + 260px), 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 260px), 0, 0);
+  }
+}
+
+@keyframes car-bounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(-0.3deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(0.4deg);
+  }
+}
+
+@keyframes snowman-sway {
+  0%, 100% {
+    transform: rotate(-1.6deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.6deg) translateY(-2px);
+  }
+}
+
+@keyframes fairy-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes lantern-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes snow-puff {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-28px, -8px, 0) scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle-float {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75) translateY(0px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) translateY(-5px);
+  }
+}
+
+.animate-snow-left {
+  animation: snowfall-left var(--snow-dur, 12s) linear infinite;
+  will-change: transform;
+}
+
+.animate-snow-right {
+  animation: snowfall-right var(--snow-dur, 14s) linear infinite;
+  will-change: transform;
+}
+
+.animate-santa-drive {
+  animation: santa-drive 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-car-bounce {
+  animation: car-bounce 0.58s ease-in-out infinite;
+}
+
+.animate-snowman-sway {
+  animation: snowman-sway 4.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-fairy-twinkle {
+  animation: fairy-twinkle var(--twinkle-dur, 2.4s) ease-in-out infinite;
+}
+
+.animate-lantern-pulse {
+  animation: lantern-pulse 2.8s ease-in-out infinite;
+}
+
+.animate-snow-puff {
+  animation: snow-puff 0.9s ease-out infinite;
+}
+
+.animate-sparkle-float {
+  animation: sparkle-float 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-snow-left,
+  .animate-snow-right,
+  .animate-santa-drive,
+  .animate-car-bounce,
+  .animate-snowman-sway,
+  .animate-fairy-twinkle,
+  .animate-lantern-pulse,
+  .animate-snow-puff,
+  .animate-sparkle-float {
+    animation: none !important;
+  }
 }

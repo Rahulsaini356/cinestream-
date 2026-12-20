@@ -9,6 +9,7 @@ import NextTopLoader from "nextjs-toploader";
 import Script from "next/script";
 import LeaderboardAnnouncement from "@/components/ui/LeaderboardAnnouncement";
 import AdSenseProvider from "@/components/providers/AdSenseProvider";
+import FestiveProvider from "@/components/providers/FestiveProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -65,6 +66,7 @@ export default function RootLayout({
           </>
         )}
         <AdSenseProvider />
+        <FestiveProvider />
         <NextTopLoader 
           color="#e11d48" 
           initialPosition={0.08}

@@ -7,10 +7,13 @@
     "build": "prisma generate && next build --webpack && node scripts/copy-standalone.js",
     "start": "node --max-http-header-size=1048576 run-server.js",
     "lint": "eslint",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "cf:build": "prisma generate && opennextjs-cloudflare build",
+    "cf:deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@next/third-parties": "^16.3.0",
+    "@prisma/adapter-pg": "^5.22.0",
     "@prisma/client": "^5.22.0",
     "@tailwindcss/typography": "^0.5.19",
     "bcryptjs": "^3.0.3",
@@ -28,6 +31,7 @@
   },
   "devDependencies": {
     "@netlify/plugin-nextjs": "^5.16.0",
+    "@opennextjs/cloudflare": "^1.21.2",
     "@tailwindcss/postcss": "^4",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
@@ -39,6 +43,7 @@
     "eslint": "^9",
     "eslint-config-next": "^16.2.10",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.176.0"
   }
 }

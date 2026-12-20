@@ -47,10 +47,10 @@ export default function FilterBar({
   const years = Array.from({ length: 30 }, (_, i) => (new Date().getFullYear() - i).toString());
 
   return (
-    <div className="flex flex-wrap items-center gap-3 mb-8 bg-zinc-900/40 backdrop-blur-md p-4 rounded-2xl border border-white/5 shadow-2xl">
+    <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 mb-8 bg-zinc-900/40 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-white/5 shadow-2xl">
       {/* Keyword Search Input for Movies & TV */}
       {(type === "movies" || type === "tv") && (
-        <form onSubmit={handleSearchSubmit} className="relative flex-1 min-w-[200px] sm:max-w-xs">
+        <form onSubmit={handleSearchSubmit} className="relative w-full sm:flex-1 sm:min-w-[200px] sm:max-w-xs">
           <input
             type="search"
             value={searchInput}

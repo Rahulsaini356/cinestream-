@@ -19,15 +19,15 @@ export default function MovieCard({ item, className = "" }: MovieCardProps) {
   const year = (item.release_date || item.first_air_date)?.substring(0, 4);
   const rating = item.vote_average ? Number(item.vote_average).toFixed(1) : null;
   const isTV = item.media_type === "tv" || !!item.first_air_date;
-  const posterUrl = getImageUrl(item.poster_path, "w500");
+  const posterUrl = getImageUrl(item.poster_path, "w342");
 
   return (
     <div
       className={`group relative flex-shrink-0 w-[138px] xs:w-[150px] sm:w-[170px] md:w-[185px] snap-start transition-transform duration-300 md:hover:-translate-y-1.5 ${className}`}
     >
       <Link href={href} prefetch={false} className="block group focus:outline-none">
-        {/* Poster Wrapper with refined border and glow */}
-        <div className="relative rounded-2xl overflow-hidden bg-[#0c0c14] aspect-[2/3] shadow-lg border border-white/[0.08] group-hover:border-white/30 group-hover:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.8)] transition-all duration-300">
+        {/* Poster Wrapper with 2026 spatial border and specular glow */}
+        <div className="relative rounded-2xl overflow-hidden bg-[#0b0b12] aspect-[2/3] shadow-lg border border-white/[0.08] group-hover:border-white/25 group-hover:shadow-[0_18px_40px_-12px_rgba(229,9,20,0.28)] transition-all duration-300">
           {item.poster_path && !imgError ? (
             <Image
               src={posterUrl}

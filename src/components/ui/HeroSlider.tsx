@@ -65,28 +65,29 @@ export default function HeroSlider({ movies }: { movies: any[] }) {
 
   return (
     <div 
-      className="relative h-[76vh] sm:h-[86vh] md:h-[92vh] min-h-[480px] sm:min-h-[520px] max-h-[900px] w-full overflow-hidden bg-black select-none"
+      className="relative h-[68vh] sm:h-[82vh] md:h-[88vh] min-h-[430px] sm:min-h-[520px] max-h-[860px] w-full overflow-hidden bg-black select-none"
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
       {/* Background layers */}
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={currentMovie.id}
-          initial={{ opacity: 0, scale: 1.05 }}
+          initial={{ opacity: 0, scale: 1.03 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
           className="absolute inset-0"
         >
           {currentMovie.backdrop_path && (
             <Image
-              src={getImageUrl(currentMovie.backdrop_path, "original")}
+              src={getImageUrl(currentMovie.backdrop_path, "w1280")}
               alt={currentMovie.title || currentMovie.name || "Hero backdrop"}
               className="w-full h-full object-cover object-center"
               fill
               priority
+              fetchPriority="high"
               sizes="100vw"
             />
           )}
@@ -116,9 +117,9 @@ export default function HeroSlider({ movies }: { movies: any[] }) {
       </AnimatePresence>
 
       {/* Hero Content */}
-      <div className="relative z-10 h-full flex items-center">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-16 sm:pt-20">
-          <AnimatePresence mode="wait">
+      <div className="relative z-10 h-full flex items-end sm:items-center pb-14 sm:pb-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-16 lg:px-20 w-full pt-16 sm:pt-20">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentMovie.id}
               initial={{ opacity: 0, y: 30 }}
@@ -170,7 +171,7 @@ export default function HeroSlider({ movies }: { movies: any[] }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.25, duration: 0.6 }}
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.05] mb-4 drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)]"
+                className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.08] mb-3 sm:mb-4 drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)]"
               >
                 {currentMovie.title || currentMovie.name}
               </motion.h1>
@@ -180,7 +181,7 @@ export default function HeroSlider({ movies }: { movies: any[] }) {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.35 }}
-                className="text-sm sm:text-base md:text-lg text-zinc-200 line-clamp-2 md:line-clamp-3 leading-relaxed mb-8 max-w-xl text-shadow-sm font-normal"
+                className="text-xs sm:text-base md:text-lg text-zinc-200 line-clamp-2 md:line-clamp-3 leading-relaxed mb-5 sm:mb-8 max-w-xl text-shadow-sm font-normal"
               >
                 {currentMovie.overview}
               </motion.p>
@@ -190,13 +191,13 @@ export default function HeroSlider({ movies }: { movies: any[] }) {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.45 }}
-                className="flex items-center gap-3.5"
+                className="flex flex-wrap items-center gap-2.5 sm:gap-3.5"
               >
                 {/* Play Pill Button */}
                 <Link
                   href={href}
                   prefetch={false}
-                  className="flex items-center gap-2 px-8 py-3.5 rounded-full bg-white text-black font-extrabold text-sm hover:bg-zinc-200 hover:scale-105 active:scale-95 transition-all duration-200 shadow-2xl"
+                  className="flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-white text-black font-extrabold text-xs sm:text-sm hover:bg-zinc-100 hover:scale-105 active:scale-95 transition-all duration-200 shadow-[0_12px_35px_rgba(255,255,255,0.22)]"
                 >
                   <Play className="w-4 h-4 fill-black text-black ml-0.5" />
                   <span>Play</span>
@@ -206,7 +207,7 @@ export default function HeroSlider({ movies }: { movies: any[] }) {
                 <Link
                   href={href}
                   prefetch={false}
-                  className="flex items-center gap-2 px-8 py-3.5 rounded-full bg-black/40 hover:bg-black/70 border border-white/20 backdrop-blur-md text-white font-bold text-sm hover:scale-105 active:scale-95 transition-all duration-200"
+                  className="spatial-glass flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-white font-bold text-xs sm:text-sm hover:bg-white/10 hover:scale-105 active:scale-95 transition-all duration-200"
                 >
                   <span>Details</span>
                 </Link>
@@ -233,17 +234,17 @@ export default function HeroSlider({ movies }: { movies: any[] }) {
         <ChevronRight className="w-5 h-5" />
       </button>
 
-      {/* Slide Indicator Dots (Centered at bottom) */}
-      <div className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+      {/* Slide Indicator Pills (Centered at bottom) */}
+      <div className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10">
         {movies.map((_, i) => (
           <button
             key={i}
             onClick={() => setCurrentIndex(i)}
             aria-label={`Go to slide ${i + 1}`}
-            className={`rounded-full transition-all duration-300 cursor-pointer ${
+            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
               i === currentIndex
-                ? "w-2.5 h-2.5 bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]"
-                : "w-2 h-2 bg-white/30 hover:bg-white/60"
+                ? "w-7 bg-gradient-to-r from-[#ff2442] to-[#ff6b35] shadow-[0_0_10px_rgba(229,9,20,0.8)]"
+                : "w-2 bg-white/30 hover:bg-white/60"
             }`}
           />
         ))}

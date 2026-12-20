@@ -66,8 +66,8 @@ function MovieRow({ title, icon, movies, viewAllHref, accent = "default" }: RowP
 
 export default async function Home() {
   const [trendingData, newReleasesData, topRatedData, tvData, indianTvData, freeData] = await Promise.all([
-    fetchTMDB("/trending/all/week"),
-    fetchTMDB("/movie/now_playing"),
+    fetchTMDB("/trending/all/day"),
+    fetchTMDB("/movie/now_playing", { region: "IN" }),
     fetchTMDB("/movie/top_rated"),
     fetchTMDB("/tv/popular"),
     fetchTMDB("/discover/tv", {
@@ -118,9 +118,9 @@ export default async function Home() {
       <HeroSlider movies={trending.slice(0, 6)} />
 
       {/* Content rows */}
-      <div className="relative z-10 -mt-16 pt-4">
+      <div className="relative z-10 mt-2 sm:-mt-8 md:-mt-16 pt-4">
         <MovieRow
-          title="Trending This Week"
+          title="Trending Today"
           icon={<TrendingUp className="w-5 h-5" />}
           movies={trending}
           viewAllHref="/movies"

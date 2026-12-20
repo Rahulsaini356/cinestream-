@@ -1,14 +1,18 @@
 "use client";
-import Image from "next/image";
 
 import { useSession, signOut } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { User, LogOut, Search, Menu, X, Bookmark, ChevronDown, Send, Crown, Home, Film, Tv, Sparkles } from "lucide-react";
+import { User, LogOut, Search, Menu, X, Bookmark, Send, Crown, Home, Film, Tv, Sparkles } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import SearchModal from "@/components/search/SearchModal";
+import dynamic from "next/dynamic";
 import UserAvatar from "@/components/ui/UserAvatar";
+import CineLogo from "@/components/ui/CineLogo";
+
+const SearchModal = dynamic(() => import("@/components/search/SearchModal"), {
+  ssr: false,
+});
 
 export default function Navbar() {
   const { data: session } = useSession();
@@ -117,16 +121,19 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Floating Centered Pill Navbar (Vivarium & ShuttleTV Style) */}
+      {/* Floating Centered Pill Navbar (2026 Spatial Glass) */}
       <header className="fixed top-3 sm:top-4 inset-x-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none">
-        <div className="pointer-events-auto flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#0a0a10]/85 backdrop-blur-2xl border border-white/15 shadow-[0_12px_45px_rgba(0,0,0,0.85)] max-w-full">
+        <div className="pointer-events-auto spatial-glass flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full max-w-full">
           {/* Logo / Home icon button */}
           <Link
             href="/"
-            className="w-8 h-8 rounded-full gradient-accent flex items-center justify-center shadow-md hover:scale-105 transition-transform shrink-0"
+            className="flex items-center gap-2 pr-1 hover:scale-[1.03] transition-transform shrink-0"
             title="CineStream Home"
           >
-            <Image src="/icon.svg" alt="CineStream" className="w-4 h-4" width={16} height={16} />
+            <CineLogo size={32} className="rounded-full shadow-[0_0_16px_rgba(229,9,20,0.35)]" />
+            <span className="hidden lg:inline text-sm font-black tracking-tight text-white">
+              Cine<span className="gradient-accent-text">Stream</span>
+            </span>
           </Link>
 
           {/* Desktop Nav Items */}
@@ -165,10 +172,13 @@ export default function Navbar() {
             {/* Search icon button */}
             <button
               onClick={() => setSearchOpen(true)}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
+              className="h-8 px-2.5 rounded-full flex items-center justify-center gap-1.5 text-zinc-300 hover:text-white hover:bg-white/10 transition-all cursor-pointer"
               title="Search (⌘K)"
             >
               <Search className="w-4 h-4" />
+              <kbd className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded bg-white/8 text-[10px] font-mono text-zinc-400 border border-white/10">
+                ⌘K
+              </kbd>
             </button>
 
             {/* Telegram Community */}
@@ -292,12 +302,10 @@ export default function Navbar() {
             >
               <div className="flex items-center justify-between mb-10">
                 <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl gradient-accent flex items-center justify-center">
-                    <Image src="/icon.svg" alt="CineStream" className="w-5 h-5" width={20} height={20} />
-                  </div>
-                  <span className="text-lg font-black">
-                    <span className="gradient-accent-text">Cine</span>
-                    <span className="text-white">Stream</span>
+                  <CineLogo size={32} className="shadow-[0_0_16px_rgba(229,9,20,0.35)]" />
+                  <span className="text-lg font-black tracking-tight">
+                    <span className="text-white">Cine</span>
+                    <span className="gradient-accent-text">Stream</span>
                   </span>
                 </Link>
                 <button
