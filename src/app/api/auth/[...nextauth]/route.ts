@@ -1,5 +1,5 @@
 import NextAuth from "next-auth";
-import { authOptions } from "@/lib/auth";
+import { getAuthOptions } from "@/lib/auth";
 
 import { NextRequest } from "next/server";
 
@@ -9,7 +9,7 @@ export async function GET(req: NextRequest, ctx: any) {
   if (host) {
     process.env.NEXTAUTH_URL = `${proto}://${host}`;
   }
-  return NextAuth(req, ctx, authOptions);
+  return NextAuth(req, ctx, getAuthOptions());
 }
 
 export async function POST(req: NextRequest, ctx: any) {
@@ -18,6 +18,6 @@ export async function POST(req: NextRequest, ctx: any) {
   if (host) {
     process.env.NEXTAUTH_URL = `${proto}://${host}`;
   }
-  return NextAuth(req, ctx, authOptions);
+  return NextAuth(req, ctx, getAuthOptions());
 }
 

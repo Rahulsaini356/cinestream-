@@ -26,6 +26,3 @@ export function validateEnv() {
     }
   }
 }
-
-// Validate environment on module load
-validateEnv();

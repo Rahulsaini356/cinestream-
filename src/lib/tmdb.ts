@@ -1,8 +1,5 @@
 import { cache } from "react";
 
-const TMDB_API_KEY = process.env.TMDB_API_KEY;
-const BASE_URL = process.env["TMDB_API_BASE_URL"] || "https://api.themoviedb.org/3";
-
 /**
  * PRODUCTION-GRADE TMDB CIRCUIT BREAKER & PROTECTION STATE
  * Process-local state complemented by Next.js persistent Data Cache.
@@ -65,9 +62,13 @@ function canonicalizeKey(endpoint: string, params: Record<string, string> = {}):
   ttl: number;
   cacheTags: string[];
 } {
+  // Read env vars dynamically inside request scope for Cloudflare Workers compatibility
+  const apiKey = process.env.TMDB_API_KEY || "";
+  const baseUrl = process.env["TMDB_API_BASE_URL"] || "https://api.themoviedb.org/3";
+
   const sortedKeys = Object.keys(params).sort();
   const searchParams = new URLSearchParams();
-  searchParams.append("api_key", TMDB_API_KEY || "");
+  searchParams.append("api_key", apiKey);
 
   const keyParams = new URLSearchParams();
   for (const k of sortedKeys) {
@@ -80,7 +81,7 @@ function canonicalizeKey(endpoint: string, params: Record<string, string> = {}):
 
   const queryStr = keyParams.toString();
   const cacheKey = queryStr ? `${endpoint}?${queryStr}` : endpoint;
-  const url = `${BASE_URL}${endpoint}?${searchParams.toString()}`;
+  const url = `${baseUrl}${endpoint}?${searchParams.toString()}`;
   const ttl = getEndpointTTL(endpoint);
   const tagSegment = endpoint.split("/")[1] || "general";
   const cacheTags = [`tmdb-${tagSegment}`];

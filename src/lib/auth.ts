@@ -18,13 +18,14 @@ const getCachedUserByEmail = unstable_cache(
   { revalidate: 3600, tags: ["user-image"] }
 );
 
-export const authOptions: NextAuthOptions = {
-  providers: [
-    // Google OAuth
-    GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID || "",
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
-    }),
+export function getAuthOptions(): NextAuthOptions {
+  return {
+    providers: [
+      // Google OAuth
+      GoogleProvider({
+        clientId: process.env.GOOGLE_CLIENT_ID || "",
+        clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
+      }),
 
     // Email + Password (credentials)
     CredentialsProvider({
@@ -149,7 +150,10 @@ export const authOptions: NextAuthOptions = {
     },
   },
 
-  pages: {
-    signIn: "/login",
-  },
-};
+    pages: {
+      signIn: "/login",
+    },
+  };
+}
+
+export const authOptions: NextAuthOptions = getAuthOptions();

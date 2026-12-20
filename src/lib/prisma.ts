@@ -1,28 +1,40 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
-import { validateEnv } from "./env";
-
-validateEnv();
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
+  prismaUrl: string | undefined;
 };
 
-function createPrismaClient() {
+function getPrismaClient(): PrismaClient {
+  const url = process.env.DATABASE_URL;
+  if (globalForPrisma.prisma && globalForPrisma.prismaUrl === url) {
+    return globalForPrisma.prisma;
+  }
+
   const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
+    connectionString: url,
     max: process.env.NODE_ENV === "production" ? 5 : 10,
   });
   const adapter = new PrismaPg(pool);
-  return new PrismaClient({ adapter });
+  const client = new PrismaClient({ adapter });
+
+  if (process.env.NODE_ENV !== "production" || url) {
+    globalForPrisma.prisma = client;
+    globalForPrisma.prismaUrl = url;
+  }
+
+  return client;
 }
 
-// Reuse client in development; standard initialization in production
-const prisma = globalForPrisma.prisma ?? createPrismaClient();
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+// Lazy proxy so Prisma initializes inside request scope when Cloudflare Workers env vars are populated
+const prisma = new Proxy({} as PrismaClient, {
+  get(_target, prop) {
+    const client = getPrismaClient();
+    const value = Reflect.get(client, prop, client);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});
 
 export default prisma;
